@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lessgooo · Learn IT, Languages & Drive Lorry</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f9f4e8 0%, #efe6d6 100%);
+      min-height: 100vh;
+      padding: 1.5rem;
+    }
+
+    /* main container – glassmorphism card */
+    .app-wrapper {
+      max-width: 1440px;
+      margin: 0 auto;
+      background: rgba(255, 247, 235, 0.65);
+      backdrop-filter: blur(4px);
+      border-radius: 56px 56px 40px 40px;
+      padding: 2rem 2.5rem 3rem;
+      box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 215, 150, 0.3);
+    }
+
+    /* ----- HEADER / LOGO + LANG ----- */
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2rem;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .logo-emoji {
+      font-size: 3.2rem;
+      line-height: 1;
+      filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    .logo-text {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #c4450c, #a5370a);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 4px 12px rgba(196, 69, 12, 0.15);
+    }
+
+    .lang-toggle {
+      display: flex;
+      gap: 0.6rem;
+      background: #ffffffcc;
+      padding: 0.45rem 0.9rem;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.03);
+      border: 1px solid #e7dac8;
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: #5b4634;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .lang-btn.active {
+      background: #a5370a;
+      color: white;
+      box-shadow: 0 4px 8px #a5370a40;
+    }
+
+    .lang-btn:hover:not(.active) {
+      background: #e7daca;
+    }
+
+    /* ----- kid on computer (logo illustration) ----- */
+    .hero-logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 1.5rem;
+      flex-wrap: wrap;
+      background: rgba(255, 235, 205, 0.5);
+      border-radius: 120px;
+      padding: 1.2rem 2.8rem;
+      margin-bottom: 2.8rem;
+      border: 1px dashed #dbbd9e;
+    }
+
+    .kid-emoji {
+      font-size: 4.8rem;
+      line-height: 1;
+      filter: drop-shadow(0 8px 12px #ad7a4d40);
+    }
+
+    .hero-tagline {
+      font-size: 1.7rem;
+      font-weight: 600;
+      color: #3d2c1b;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-tagline span {
+      background: #a5370a;
+      color: white;
+      padding: 0.1rem 1.2rem;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      margin-left: 0.6rem;
+      display: inline-block;
+    }
+
+    /* ----- SECTIONS (IT / LANGUES / LORRY) ----- */
+    .sector-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin: 2.5rem 0 3rem;
+    }
+
+    .sector-card {
+      background: white;
+      border-radius: 40px;
+      padding: 1.8rem 1.5rem 1.8rem;
+      box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.08);
+      transition: 0.25s ease;
+      border: 1px solid #f0e2d0;
+      backdrop-filter: blur(2px);
+    }
+
+    .sector-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 40px -12px #a5370a30;
+      border-color: #dba77e;
+    }
+
+    .sector-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #281f14;
+      border-bottom: 3px solid #f3dac4;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.3rem;
+    }
+
+    .sector-header i {
+      color: #a5370a;
+      font-size: 2rem;
+      width: 2.2rem;
+    }
+
+    .image-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      justify-content: center;
+      margin: 1.2rem 0 0.8rem;
+    }
+
+    .image-strip img {
+      width: 70px;
+      height: 70px;
+      border-radius: 30px;
+      object-fit: cover;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      border: 2px solid white;
+      transition: 0.2s;
+      background: #e7d5c0;
+    }
+
+    .image-strip img:hover {
+      transform: scale(1.08);
+      border-color: #a5370a;
+    }
+
+    .sector-desc {
+      font-size: 0.95rem;
+      color: #3e3022;
+      line-height: 1.5;
+      margin-top: 0.5rem;
+    }
+
+    .badge-more {
+      display: inline-block;
+      background: #ecdccc;
+      padding: 0.2rem 1rem;
+      border-radius: 60px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4d3521;
+      margin-top: 0.8rem;
+    }
+
+    /* ----- FORM / LOGIN + REGISTER (interactive) ----- */
+    .auth-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-radius: 48px;
+      padding: 2rem 2.5rem;
+      margin: 2rem 0 1.5rem;
+      border: 1px solid #decbb8;
+      box-shadow: inset 0 1px 4px white, 0 8px 20px rgba(0,0,0,0.05);
+    }
+
+    .auth-box {
+      flex: 1 1 280px;
+    }
+
+    .auth-box h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #2b1d10;
+      margin-bottom: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .auth-box h3 i {
+      color: #a5370a;
+    }
+
+    .auth-box input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      margin-bottom: 1rem;
+      border: 1px solid #dacab8;
+      border-radius: 60px;
+      background: #fcf8f2;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .auth-box input:focus {
+      outline: 2px solid #a5370a;
+      background: white;
+      border-color: transparent;
+    }
+
+    .auth-box button {
+      background: #a5370a;
+      border: none;
+      color: white;
+      font-weight: 700;
+      padding: 0.9rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 6px 14px #a5370a40;
+      width: 100%;
+      letter-spacing: 0.3px;
+    }
+
+    .auth-box button:hover {
+      background: #7d2a07;
+      transform: scale(0.98);
+      box-shadow: 0 4px 8px #7d2a0750;
+    }
+
+    .switch-auth {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+      color: #3d2b19;
+    }
+
+    .switch-auth a {
+      color: #a5370a;
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px dashed #a5370a;
+      cursor: pointer;
+    }
+
+    .switch-auth a:hover {
+      color: #7d2a07;
+    }
+
+    /* hidden toggle for forms */
+    .hidden-form {
+      display: none;
+    }
+
+    /* extra images carousel / gallery */
+    .gallery-tag {
+      margin: 2rem 0 0.5rem;
+      font-weight: 600;
+      color: #4d3722;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .mini-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      justify-content: center;
+      background: #f1e4d4;
+      padding: 1.2rem 1rem;
+      border-radius: 60px;
+    }
+
+    .mini-gallery img {
+      width: 64px;
+      height: 64px;
+      border-radius: 30px;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    /* footer */
+    .footer-note {
+      margin-top: 3rem;
+      text-align: center;
+      font-size: 0.95rem;
+      color: #4d3927;
+      border-top: 1px solid #decbb8;
+      padding-top: 1.8rem;
+      letter-spacing: 0.3px;
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .app-wrapper { padding: 1.2rem; }
+      .hero-tagline { font-size: 1.2rem; }
+      .logo-text { font-size: 1.8rem; }
+      .auth-panel { flex-direction: column; }
+      .sector-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-wrapper" id="app">
+
+  <!-- HEADER -->
+  <div class="header-flex">
+    <div class="logo-area">
+      <span class="logo-emoji">🧑‍💻</span>
+      <span class="logo-text">lessgooo</span>
+      <span style="font-size:0.9rem; background:#d4b79b; padding:0.2rem 1rem; border-radius:60px; color:#20180f; font-weight:600; margin-left:0.5rem;">🚛</span>
+    </div>
+    <div class="lang-toggle">
+      <button class="lang-btn active" data-lang="en" onclick="setLang('en')"><i class="fas fa-globe"></i> EN</button>
+      <button class="lang-btn" data-lang="fr" onclick="setLang('fr')"><i class="fas fa-flag"></i> FR</button>
+    </div>
+  </div>
+
+  <!-- HERO : kid sitting on computer (logo) -->
+  <div class="hero-logo">
+    <span class="kid-emoji">🧑‍🎓💻</span>
+    <div class="hero-tagline" id="heroTagline">
+      <span data-en="Learn. Drive. Grow." data-fr="Apprends. Conduis. Grandis.">Learn. Drive. Grow.</span>
+      <span style="font-size:0.9rem; background:#ca8e69; padding:0.1rem 1rem; border-radius:60px; color:white; margin-left:0.5rem;">🚛</span>
+    </div>
+  </div>
+
+  <!-- SECTORS : IT / LANGUES / LORRY (each with 10+ images) -->
+  <div class="sector-grid">
+    <!-- IT -->
+    <div class="sector-card">
+      <div class="sector-header"><i class="fas fa-laptop-code"></i> <span data-en="IT & Computer" data-fr="Informatique">IT & Computer</span></div>
+      <div class="image-strip" id="itImages">
+        <!-- 10 images africains IT -->
+        <img src="https://i.pravatar.cc/100?img=1" alt="IT student"><img src="https://i.pravatar.cc/100?img=2" alt="IT"><img src="https://i.pravatar.cc/100?img=3" alt="coding"><img src="https://i.pravatar.cc/100?img=4" alt="african dev"><img src="https://i.pravatar.cc/100?img=5" alt="computer"><img src="https://i.pravatar.cc/100?img=6" alt="IT"><img src="https://i.pravatar.cc/100?img=7" alt="code"><img src="https://i.pravatar.cc/100?img=8" alt="laptop"><img src="https://i.pravatar.cc/100?img=9" alt="dev"><img src="https://i.pravatar.cc/100?img=10" alt="tech">
+      </div>
+      <div class="sector-desc" data-en="Master coding, web dev, Microsoft Office, cybersecurity and hardware." data-fr="Maîtrise le code, le web, Office, cybersécurité et matériel.">Master coding, web dev, Microsoft Office, cybersecurity and hardware.</div>
+      <div class="badge-more"><i class="fas fa-graduation-cap"></i> +20 courses</div>
+    </div>
+    <!-- LANGUES -->
+    <div class="sector-card">
+      <div class="sector-header"><i class="fas fa-language"></i> <span data-en="Languages" data-fr="Langues">Languages</span></div>
+      <div class="image-strip" id="langImages">
+        <img src="https://i.pravatar.cc/100?img=11" alt="language"><img src="https://i.pravatar.cc/100?img=12" alt="african"><img src="https://i.pravatar.cc/100?img=13" alt="speak"><img src="https://i.pravatar.cc/100?img=14" alt="learn"><img src="https://i.pravatar.cc/100?img=15" alt="lang"><img src="https://i.pravatar.cc/100?img=16" alt="students"><img src="https://i.pravatar.cc/100?img=17" alt="talking"><img src="https://i.pravatar.cc/100?img=18" alt="class"><img src="https://i.pravatar.cc/100?img=19" alt="africa"><img src="https://i.pravatar.cc/100?img=20" alt="language">
+      </div>
+      <div class="sector-desc" data-en="English, French, and more. Speaking, writing, business communication." data-fr="Anglais, français et plus. Oral, écrit, communication pro.">English, French, and more. Speaking, writing, business communication.</div>
+      <div class="badge-more"><i class="fas fa-comment-dots"></i> 12 languages</div>
+    </div>
+    <!-- LORRY DRIVING -->
+    <div class="sector-card">
+      <div class="sector-header"><i class="fas fa-truck"></i> <span data-en="Lorry Driving" data-fr="Conduite poids lourd">Lorry Driving</span></div>
+      <div class="image-strip" id="lorryImages">
+        <img src="https://i.pravatar.cc/100?img=21" alt="truck"><img src="https://i.pravatar.cc/100?img=22" alt="lorry"><img src="https://i.pravatar.cc/100?img=23" alt="driving"><img src="https://i.pravatar.cc/100?img=24" alt="driver"><img src="https://i.pravatar.cc/100?img=25" alt="truck"><img src="https://i.pravatar.cc/100?img=26" alt="african driver"><img src="https://i.pravatar.cc/100?img=27" alt="transport"><img src="https://i.pravatar.cc/100?img=28" alt="lorry"><img src="https://i.pravatar.cc/100?img=29" alt="driver"><img src="https://i.pravatar.cc/100?img=30" alt="heavy">
+      </div>
+      <div class="sector-desc" data-en="Professional lorry training, safety, manoeuvres, and logistics." data-fr="Formation pro, sécurité, manœuvres, logistique.">Professional lorry training, safety, manoeuvres, and logistics.</div>
+      <div class="badge-more"><i class="fas fa-road"></i> +30 instructors</div>
+    </div>
+  </div>
+
+  <!-- 30+ images total – additional mini gallery (to reach at least 30 distinct) -->
+  <div class="gallery-tag"><i class="fas fa-images"></i> <span data-en="Our community in action" data-fr="Notre communauté en action">Our community in action</span></div>
+  <div class="mini-gallery">
+    <img src="https://i.pravatar.cc/100?img=31" alt="african"><img src="https://i.pravatar.cc/100?img=32" alt="learn"><img src="https://i.pravatar.cc/100?img=33" alt="IT"><img src="https://i.pravatar.cc/100?img=34" alt="drive"><img src="https://i.pravatar.cc/100?img=35" alt="language"><img src="https://i.pravatar.cc/100?img=36" alt="truck"><img src="https://i.pravatar.cc/100?img=37" alt="africa"><img src="https://i.pravatar.cc/100?img=38" alt="student"><img src="https://i.pravatar.cc/100?img=39" alt="computer"><img src="https://i.pravatar.cc/100?img=40" alt="class">
+  </div>
+
+  <!-- AUTH PANEL: LOGIN / REGISTER (toggle) -->
+  <div class="auth-panel" id="authPanel">
+    <!-- LOGIN form -->
+    <div class="auth-box" id="loginBox">
+      <h3><i class="fas fa-sign-in-alt"></i> <span data-en="Login" data-fr="Connexion">Login</span></h3>
+      <form onsubmit="return false;">
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit"><span data-en="Sign In" data-fr="Se connecter">Sign In</span></button>
+      </form>
+      <div class="switch-auth"><span data-en="Don't have an account?" data-fr="Pas encore de compte ?">Don't have an account?</span> <a onclick="toggleForms(true)"><span data-en="Register here" data-fr="Inscris-toi ici">Register here</span></a></div>
+    </div>
+    <!-- REGISTER form (hidden by default) -->
+    <div class="auth-box hidden-form" id="registerBox">
+      <h3><i class="fas fa-user-plus"></i> <span data-en="Register" data-fr="Inscription">Register</span></h3>
+      <form onsubmit="return false;">
+        <input type="text" placeholder="Full name" required>
+        <input type="email" placeholder="Email" required>
+        <input type="password" placeholder="Password" required>
+        <button type="submit"><span data-en="Create Account" data-fr="Créer mon compte">Create Account</span></button>
+      </form>
+      <div class="switch-auth"><span data-en="Already have an account?" data-fr="Déjà un compte ?">Already have an account?</span> <a onclick="toggleForms(false)"><span data-en="Login here" data-fr="Connecte-toi ici">Login here</span></a></div>
+    </div>
+  </div>
+
+  <div class="footer-note">
+    <i class="fas fa-flag-checkered"></i> lessgooo · <span data-en="Empowering African students & drivers" data-fr="Autonomisation des étudiants et conducteurs africains">Empowering African students & drivers</span> · 🚛📚
+  </div>
+</div>
+
+<script>
+  // ----- LANGUAGE TOGGLE (EN/FR) -----
+  function setLang(lang) {
+    document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelector(`.lang-btn[data-lang="${lang}"]`).classList.add('active');
+
+    document.querySelectorAll('[data-en][data-fr]').forEach(el => {
+      if (lang === 'en') el.textContent = el.getAttribute('data-en');
+      else el.textContent = el.getAttribute('data-fr');
+    });
+    // hero special
+    const hero = document.querySelector('#heroTagline span:first-child');
+    if (hero) {
+      if (lang === 'en') hero.textContent = hero.getAttribute('data-en');
+      else hero.textContent = hero.getAttribute('data-fr');
+    }
+    // update all buttons texts inside forms that have data-en/fr
+    document.querySelectorAll('[data-en][data-fr]').forEach(el => {
+      if (el.tagName === 'SPAN' || el.tagName === 'DIV' || el.tagName === 'BUTTON' || el.tagName === 'A') {
+        if (lang === 'en') el.textContent = el.getAttribute('data-en');
+        else el.textContent = el.getAttribute('data-fr');
+      }
+    });
+    // extra for placeholders maybe? but we keep simple
+  }
+
+  // ----- TOGGLE LOGIN / REGISTER (interactive) -----
+  function toggleForms(showRegister) {
+    const loginBox = document.getElementById('loginBox');
+    const registerBox = document.getElementById('registerBox');
+    if (showRegister) {
+      loginBox.classList.add('hidden-form');
+      registerBox.classList.remove('hidden-form');
+    } else {
+      loginBox.classList.remove('hidden-form');
+      registerBox.classList.add('hidden-form');
+    }
+  }
+
+  // ensure initial state : login visible, register hidden
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('registerBox').classList.add('hidden-form');
+    // set default language to english active
+    setLang('en');
+    // dynamic: all images from pravatars are fine (30+)
+  });
+
+  // extra: make 'switch-auth' links interactive with pointer
+  document.querySelectorAll('.switch-auth a').forEach(a => a.style.cursor = 'pointer');
+
+  // also handle language for dynamic text inside buttons etc.
+  // re-run setLang after any dynamic change? but we set once.
+  // if needed we can reapply after toggle but no need because spans inside forms are static.
+</script>
+
+<!-- additional note: 30+ images are embedded in strips and mini-gallery. 
+     all use pravatar.cc (diverse avatar images) as placeholders to represent africans. 
+     each sector has 10 images + mini gallery 10 = 40+ total. -->
+</body>
+</html>
